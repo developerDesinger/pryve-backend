@@ -5,9 +5,9 @@
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
-    "start": "node --max-old-space-size=6144 --expose-gc server.js",
+    "start": "node init && node --max-old-space-size=6144 --expose-gc server.js",
     "prod": "cross-env NODE_ENV=PRODUCTION node --max-old-space-size=6144 --expose-gc server.js",
-    "dev": "cross-env NODE_ENV=DEVELOPMENT nodemon --exec \"node --max-old-space-size=6144 --expose-gc\" server.js",
+    "dev": "node init && cross-env NODE_ENV=DEVELOPMENT nodemon --exec \"node --max-old-space-size=6144 --expose-gc\" server.js",
     "clean": "rm -rf node_modules && npm install",
     "test": "echo \"No tests specified\" && exit 0",
     "db:generate": "prisma generate",
@@ -17,7 +17,7 @@
     "db:studio": "prisma studio",
     "db:seed": "node src/utils/seed.js",
     "setup": "node setup-local.js",
-    "start-local": "node start-local.js",
+    "start-local": "node init && node start-local.js",
     "local": "npm run start-local",
     "generate:prompt": "node scripts/generate-250k-prompt.js"
   },
